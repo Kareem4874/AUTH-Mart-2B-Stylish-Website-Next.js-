@@ -21,8 +21,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "E-Commerce APP",
-  description: "This my best NEXT.js APP",
+  title: "2B Stylish | Premium Store",
+  description: "Best Template For E-Commerce APP",
 };
 
 export default function RootLayout({
