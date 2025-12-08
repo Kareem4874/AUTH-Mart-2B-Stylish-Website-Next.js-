@@ -7,7 +7,7 @@ import { Authprovider } from "@/app/context/AuthProvider";
 import CartContextProvider from "@/app/context/CartContext";
 import Toaster from "@/components/ui/Toaster";
 import { WishlistProvider } from "@/app/context/WishlistContext";
-
+import Footer from "@/components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -39,6 +39,7 @@ export default function RootLayout({
         <WishlistProvider>
         <Navbar/>
         {children}
+        <Footer/>
         <Toaster/>
         </WishlistProvider>
         </CartContextProvider>
