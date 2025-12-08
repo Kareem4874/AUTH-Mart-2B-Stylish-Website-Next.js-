@@ -1,4 +1,4 @@
-import NextAuth, { NextAuthOptions, User } from "next-auth";
+import NextAuth, { NextAuthOptions, Session, User } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { JWT } from "next-auth/jwt";
 
@@ -13,6 +13,21 @@ interface ExtendedToken extends JWT {
 }
 
 export const options: NextAuthOptions = {
+  session: {
+    strategy: "jwt",
+    maxAge: 24 * 60 * 60, // 24 hours
+  },
+  cookies: {
+    sessionToken: {
+      name: process.env.NODE_ENV === 'production' ? '__Secure-next-auth.session-token' : 'next-auth.session-token',
+      options: {
+        httpOnly: true,
+        sameSite: 'lax',
+        path: '/',
+        secure: process.env.NODE_ENV === 'production'
+      }
+    }
+  },
   providers: [
     CredentialsProvider({
       name: 'Credentials',
@@ -20,6 +35,17 @@ export const options: NextAuthOptions = {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" }
       },
+  cookies: {
+    sessionToken: {
+      name: process.env.NODE_ENV === 'production' ? '__Secure-next-auth.session-token' : 'next-auth.session-token',
+      options: {
+        httpOnly: true,
+        sameSite: 'lax',
+        path: '/',
+        secure: process.env.NODE_ENV === 'production'
+      }
+    }
+  },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) {
           throw new Error('Please provide both email and password');
@@ -64,27 +90,26 @@ export const options: NextAuthOptions = {
     strategy: "jwt",
   },
   pages: {
-    signIn: '/login',
+    signIn: '/Login',
   },
   callbacks: {
     async jwt({ token, user }: { token: JWT; user?: ExtendedUser | undefined }) {
       if (user) {
-        // Merge user data into token
         return {
           ...token,
           user: user.user || user,
-          token: user.token
+          token: user.token,
         };
       }
       return token;
     },
-    async session({ session, token }: { session: { user: any; token?: string }; token: ExtendedToken }) {
+    async session({ session, token }: { session: Session; token: JWT }) {
       return {
         ...session,
-        user: token.user || session.user,
-        token: token.token
+        user: (token as any).user || session.user,
+        token: (token as any).token,
       };
-    }
+    },
   },
   secret: process.env.NEXTAUTH_SECRET,
 };
