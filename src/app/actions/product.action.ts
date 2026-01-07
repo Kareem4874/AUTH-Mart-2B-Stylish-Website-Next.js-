@@ -5,7 +5,7 @@
 async function getProducts() {
   try {
     const response = await fetch("https://ecommerce.routemisr.com/api/v1/products", {
-      next: { revalidate: 1800 }, 
+      next: { revalidate: 1800 },
     });
 
     if (!response.ok) {
@@ -19,7 +19,7 @@ async function getProducts() {
       status: response.status,
       message: data.message,
     };
-  } catch (error: unknown) {
+  } catch {
     return {
       data: [],
       status: 500,
@@ -32,7 +32,7 @@ async function getProducts() {
 async function getproductsdetails(id: string) {
   try {
     const res = await fetch(`https://ecommerce.routemisr.com/api/v1/products/${id}`, {
-      next: { revalidate: 1800 } 
+      next: { revalidate: 1800 }
     })
 
     if (!res.ok) {
@@ -49,7 +49,7 @@ async function getproductsdetails(id: string) {
       status: res.status,
       message: json.message
     }
-  } catch (error) {
+  } catch {
     return {
       data: [],
       status: 500,
@@ -60,7 +60,7 @@ async function getproductsdetails(id: string) {
 
 
 
-export{
-    getProducts,
-    getproductsdetails
+export {
+  getProducts,
+  getproductsdetails
 }

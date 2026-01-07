@@ -8,6 +8,21 @@ import { Heart, ShoppingCart, Star, Sparkles, Package, ArrowRight, X, Eye, Share
 import { useRouter } from "next/navigation";
 import { useUserCart } from "@/app/context/CartContext";
 
+// Type definition for Wishlist Item
+type WishlistItem = {
+    _id: string;
+    title?: string;
+    price?: number;
+    imageCover?: string;
+    product?: {
+        _id: string;
+        title: string;
+        price: number;
+        imageCover: string;
+    };
+};
+
+
 export default function WishlistPage() {
     const { items, isLoading, remove, count } = useWishlist();
     const { add: addToCart } = useUserCart();
@@ -17,7 +32,7 @@ export default function WishlistPage() {
     const [hoveredItem, setHoveredItem] = useState<string | null>(null);
     const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
     const [sortBy, setSortBy] = useState<'recent' | 'price-low' | 'price-high'>('recent');
-    
+
     // Animate items on mount
     const [mounted, setMounted] = useState(false);
     useEffect(() => {
@@ -55,10 +70,10 @@ export default function WishlistPage() {
     };
 
     // Sort items
-    const sortedItems = [...items].sort((a: WishlistItem, b: WishlistItem) => {
+    const sortedItems = [...items].sort((a: any, b: any) => {
         const priceA = a.price || a?.product?.price || 0;
         const priceB = b.price || b?.product?.price || 0;
-        
+
         if (sortBy === 'price-low') return priceA - priceB;
         if (sortBy === 'price-high') return priceB - priceA;
         return 0;
@@ -68,8 +83,8 @@ export default function WishlistPage() {
         return (
             <div className="min-h-screen bg-gradient-to-br from-pink-50 via-white to-purple-50 flex items-center justify-center">
                 <div className="relative">
-                    <div className="w-20 h-20 border-4 border-pink-200 rounded-full animate-pulse"/>
-                    <div className="absolute inset-0 w-20 h-20 border-4 border-transparent border-t-pink-500 rounded-full animate-spin"/>
+                    <div className="w-20 h-20 border-4 border-pink-200 rounded-full animate-pulse" />
+                    <div className="absolute inset-0 w-20 h-20 border-4 border-transparent border-t-pink-500 rounded-full animate-spin" />
                     <Heart className="absolute inset-0 m-auto w-8 h-8 text-pink-500 animate-pulse" />
                 </div>
             </div>
@@ -87,22 +102,22 @@ export default function WishlistPage() {
                         <Sparkles className="absolute top-0 right-12 w-6 h-6 text-yellow-400 animate-pulse" />
                         <Sparkles className="absolute bottom-4 left-10 w-5 h-5 text-purple-400 animate-pulse delay-75" />
                     </div>
-                    
+
                     <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent mb-4">
                         Your Wishlist is Empty
                     </h1>
                     <p className="text-gray-600 mb-8 text-lg">
                         Start exploring and save your favorite items for later!
                     </p>
-                    
-                <Link href="/">
+
+                    <Link href="/">
                         <Button className="bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
                             <Package className="mr-2 w-5 h-5" />
                             Explore Products
                             <ArrowRight className="ml-2 w-5 h-5" />
                         </Button>
-                </Link>
-            </div>
+                    </Link>
+                </div>
             </div>
         );
     }
@@ -124,33 +139,31 @@ export default function WishlistPage() {
                                 {count} {count === 1 ? 'item' : 'items'} saved for later
                             </p>
                         </div>
-                        
+
                         {/* View Controls */}
                         <div className="flex items-center gap-4">
                             <div className="bg-white/10 backdrop-blur-sm rounded-lg p-1 flex">
                                 <button
                                     onClick={() => setViewMode('grid')}
-                                    className={`px-4 py-2 rounded-md transition-all ${
-                                        viewMode === 'grid' 
-                                            ? 'bg-white text-pink-600' 
-                                            : 'text-white hover:bg-white/10'
-                                    }`}
+                                    className={`px-4 py-2 rounded-md transition-all ${viewMode === 'grid'
+                                        ? 'bg-white text-pink-600'
+                                        : 'text-white hover:bg-white/10'
+                                        }`}
                                 >
                                     Grid
                                 </button>
                                 <button
                                     onClick={() => setViewMode('list')}
-                                    className={`px-4 py-2 rounded-md transition-all ${
-                                        viewMode === 'list' 
-                                            ? 'bg-white text-pink-600' 
-                                            : 'text-white hover:bg-white/10'
-                                    }`}
+                                    className={`px-4 py-2 rounded-md transition-all ${viewMode === 'list'
+                                        ? 'bg-white text-pink-600'
+                                        : 'text-white hover:bg-white/10'
+                                        }`}
                                 >
                                     List
                                 </button>
                             </div>
-                            
-                            <select 
+
+                            <select
                                 value={sortBy}
                                 onChange={(e) => setSortBy(e.target.value as 'recent' | 'price-low' | 'price-high')}
                                 className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-white/30"
@@ -167,18 +180,18 @@ export default function WishlistPage() {
             {/* Products Grid/List */}
             <div className="container mx-auto px-4 py-8">
                 <div className={
-                    viewMode === 'grid' 
+                    viewMode === 'grid'
                         ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
                         : "space-y-4 max-w-5xl mx-auto"
                 }>
-                    {sortedItems.map((item: WishlistItem, index: number) => {
-                        const id = item._id || item?.product?._id;
+                    {sortedItems.map((item: any, index: number) => {
+                        const id = item._id || item?.product?._id || "";
                         const title = item.title || item?.product?.title || "Product";
                         const price = item.price || item?.product?.price || 0;
-                        const image = item.imageCover || item?.product?.imageCover;
+                        const image = item.imageCover || item?.product?.imageCover || "";
                         const isRemoving = removingItems.has(id);
                         const isHovered = hoveredItem === id;
-                        
+
                         if (viewMode === 'grid') {
                             return (
                                 <div
@@ -189,7 +202,7 @@ export default function WishlistPage() {
                                         ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}
                                         ${isRemoving ? 'scale-95 opacity-0' : 'scale-100 opacity-100'}
                                     `}
-                                    style={{ 
+                                    style={{
                                         transitionDelay: `${index * 50}ms`,
                                         animation: mounted ? `fadeInUp 0.5s ease-out ${index * 50}ms` : ''
                                     }}
@@ -203,22 +216,20 @@ export default function WishlistPage() {
                                             Saved
                                         </div>
                                     </div>
-                                    
+
                                     {/* Image Container */}
                                     <div className="relative h-64 overflow-hidden rounded-t-2xl bg-gradient-to-br from-gray-100 to-gray-50">
-                                        <Image 
-                                            src={image} 
+                                        <Image
+                                            src={image}
                                             alt={title}
-                                            fill 
-                                            className={`object-cover transition-transform duration-700 ${
-                                                isHovered ? 'scale-110' : 'scale-100'
-                                            }`}
+                                            fill
+                                            className={`object-cover transition-transform duration-700 ${isHovered ? 'scale-110' : 'scale-100'
+                                                }`}
                                         />
-                                        
+
                                         {/* Overlay Actions */}
-                                        <div className={`absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end justify-center pb-4 transition-opacity duration-300 ${
-                                            isHovered ? 'opacity-100' : 'opacity-0'
-                                        }`}>
+                                        <div className={`absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end justify-center pb-4 transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'
+                                            }`}>
                                             <div className="flex gap-2">
                                                 <button onClick={() => handleViewDetails(id)} className="p-3 bg-white rounded-full shadow-lg hover:scale-110 transition-transform">
                                                     <Eye className="w-5 h-5 text-gray-700" />
@@ -232,7 +243,7 @@ export default function WishlistPage() {
                                             </div>
                                         </div>
                                     </div>
-                                    
+
                                     {/* Content */}
                                     <div className="p-5">
                                         {/* Rating */}
@@ -242,15 +253,15 @@ export default function WishlistPage() {
                                             ))}
                                             <span className="text-sm text-gray-500 ml-1">(4.8)</span>
                                         </div>
-                                        
+
                                         <h3 className="font-semibold text-gray-800 mb-3 line-clamp-2 group-hover:text-pink-600 transition-colors">
                                             {title}
                                         </h3>
-                                        
+
                                         <div className="flex items-center justify-between mb-4">
                                             <div>
                                                 <span className="text-2xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-                                                    {price.toLocaleString()} 
+                                                    {price.toLocaleString()}
                                                 </span>
                                                 <span className="text-sm text-gray-500 ml-1">EGP</span>
                                             </div>
@@ -258,11 +269,11 @@ export default function WishlistPage() {
                                                 <TrendingUp className="w-4 h-4" />
                                                 <span>In Stock</span>
                                             </div>
-                        </div>
-                                        
+                                        </div>
+
                                         {/* Actions */}
                                         <div className="flex gap-2">
-                                            <Button 
+                                            <Button
                                                 onClick={() => handleAddToCart(id)}
                                                 disabled={addingItems.has(id)}
                                                 className="flex-1 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white shadow-md hover:shadow-lg transition-all disabled:opacity-60"
@@ -277,9 +288,9 @@ export default function WishlistPage() {
                                             >
                                                 <X className="w-4 h-4" />
                                             </Button>
-                            </div>
-                        </div>
-                    </div>
+                                        </div>
+                                    </div>
+                                </div>
                             );
                         } else {
                             // List View
@@ -297,14 +308,14 @@ export default function WishlistPage() {
                                     <div className="flex flex-col md:flex-row gap-6">
                                         {/* Image */}
                                         <div className="relative w-full md:w-48 h-48 flex-shrink-0 overflow-hidden rounded-xl">
-                                            <Image 
-                                                src={image} 
+                                            <Image
+                                                src={image}
                                                 alt={title}
-                                                fill 
+                                                fill
                                                 className="object-cover hover:scale-110 transition-transform duration-700"
                                             />
                                         </div>
-                                        
+
                                         {/* Content */}
                                         <div className="flex-1">
                                             <div className="flex items-start justify-between mb-3">
@@ -332,15 +343,15 @@ export default function WishlistPage() {
                                                     <div className="text-sm text-gray-500">EGP</div>
                                                 </div>
                                             </div>
-                                            
+
                                             <p className="text-gray-600 mb-4 line-clamp-2">
-                                                Premium quality product with excellent features and modern design. 
+                                                Premium quality product with excellent features and modern design.
                                                 Perfect for your daily needs and lifestyle.
                                             </p>
-                                            
+
                                             {/* Actions */}
                                             <div className="flex flex-wrap gap-3">
-                                                <Button 
+                                                <Button
                                                     onClick={() => handleAddToCart(id)}
                                                     disabled={addingItems.has(id)}
                                                     className="bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white shadow-md hover:shadow-lg transition-all disabled:opacity-60"
@@ -366,17 +377,17 @@ export default function WishlistPage() {
                                                 </Button>
                                             </div>
                                         </div>
-            </div>
-        </div>
+                                    </div>
+                                </div>
                             );
                         }
                     })}
                 </div>
-                
+
                 {/* Call to Action */}
                 <div className="mt-12 text-center">
                     <Link href="/">
-                        <Button 
+                        <Button
                             size="lg"
                             className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-6 text-lg rounded-full shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
                         >
@@ -387,7 +398,7 @@ export default function WishlistPage() {
                     </Link>
                 </div>
             </div>
-            
+
             <style jsx>{`
                 @keyframes fadeInUp {
                     from {

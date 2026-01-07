@@ -35,17 +35,6 @@ export const options: NextAuthOptions = {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" }
       },
-  cookies: {
-    sessionToken: {
-      name: process.env.NODE_ENV === 'production' ? '__Secure-next-auth.session-token' : 'next-auth.session-token',
-      options: {
-        httpOnly: true,
-        sameSite: 'lax',
-        path: '/',
-        secure: process.env.NODE_ENV === 'production'
-      }
-    }
-  },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) {
           throw new Error('Please provide both email and password');
@@ -58,8 +47,8 @@ export const options: NextAuthOptions = {
               email: credentials.email,
               password: credentials.password
             }),
-            headers: { 
-              "Content-Type": "application/json" 
+            headers: {
+              "Content-Type": "application/json"
             }
           });
 
@@ -79,16 +68,12 @@ export const options: NextAuthOptions = {
             } as ExtendedUser;
           }
           return null;
-        } catch (error) {
-          console.error('Authentication error:', error);
+        } catch {
           throw new Error('Failed to authenticate. Please try again.');
         }
       }
     })
   ],
-  session: {
-    strategy: "jwt",
-  },
   pages: {
     signIn: '/Login',
   },
@@ -104,10 +89,11 @@ export const options: NextAuthOptions = {
       return token;
     },
     async session({ session, token }: { session: Session; token: JWT }) {
+      const extendedToken = token as ExtendedToken;
       return {
         ...session,
-        user: (token as any).user || session.user,
-        token: (token as any).token,
+        user: extendedToken.user || session.user,
+        token: extendedToken.token,
       };
     },
   },

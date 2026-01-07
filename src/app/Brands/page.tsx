@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
 import Image from 'next/image';
 import SplitText from '@/components/SplitText';
-import { Brand, BrandsResponse } from '../Type/Brands.model';
+import { Brand } from '../Type/Brands.model';
 import { getBrands } from '../actions/Brands.action';
 
 
@@ -22,7 +22,7 @@ export default function BrandsPage() {
   const [error, setError] = useState<string | null>(null);
   const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
   const [mousePos, setMousePos] = useState<MousePosition>({ x: 0, y: 0 });
-  const [scrollY, setScrollY] = useState(0);
+  const [_scrollY, setScrollY] = useState(0);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const containerRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -37,8 +37,7 @@ export default function BrandsPage() {
         } else {
           setError('Failed to load brands. Please try again later.');
         }
-      } catch (error) {
-        console.error('Error fetching brands:', error);
+      } catch {
         setError('Failed to load brands. Please check your connection.');
       } finally {
         setLoading(false);
@@ -65,7 +64,7 @@ export default function BrandsPage() {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    
+
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('mousemove', handleMouseMove);
@@ -80,7 +79,7 @@ export default function BrandsPage() {
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/20 via-purple-900/20 to-pink-900/20" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(120,119,198,0.1),transparent_70%)]" />
-          
+
           {/* Animated grid */}
           <div className="absolute inset-0 opacity-10">
             {Array.from({ length: 20 }).map((_, i) => (
@@ -130,7 +129,7 @@ export default function BrandsPage() {
     return (
       <div className="min-h-screen bg-black text-white flex items-center justify-center relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-red-900/20 via-orange-900/20 to-yellow-900/20" />
-        
+
         <div className="relative z-10 text-center max-w-md mx-auto p-8">
           <div className="mb-8">
             <div className="relative">
@@ -142,11 +141,11 @@ export default function BrandsPage() {
               <div className="absolute -inset-4 border border-red-500/20 rounded-full animate-ping" />
             </div>
           </div>
-          
+
           <h1 className="text-3xl font-light mb-4">Something went wrong</h1>
           <p className="text-gray-400 mb-8 leading-relaxed">{error}</p>
-          
-          <button 
+
+          <button
             onClick={() => window.location.reload()}
             className="group relative px-8 py-3 bg-transparent border border-white/20 rounded-full font-light tracking-wider hover:border-white/40 transition-all duration-300 overflow-hidden"
           >
@@ -158,23 +157,23 @@ export default function BrandsPage() {
     );
   }
 
-  return (  
-    
+  return (
+
     <div className="min-h-screen bg-black text-white relative overflow-hidden" ref={containerRef}>
       {/* Custom Cursor */}
-      <div 
+      <div
         ref={cursorRef}
         className="fixed w-6 h-6 pointer-events-none z-50 mix-blend-difference"
         style={{ transform: 'translate(-50%, -50%)' }}
       >
-        <div className="w-full h-full bg-white rounded-full scale-0 animate-pulse" 
-            style={{ animation: 'cursor-pulse 2s infinite' }} />
+        <div className="w-full h-full bg-white rounded-full scale-0 animate-pulse"
+          style={{ animation: 'cursor-pulse 2s infinite' }} />
       </div>
 
       {/* Background Effects */}
       <div className="fixed inset-0 pointer-events-none">
         {/* Dynamic gradient based on mouse position */}
-        <div 
+        <div
           className="absolute inset-0 opacity-30 transition-all duration-1000"
           style={{
             background: `radial-gradient(circle at ${mousePos.x * 100}% ${mousePos.y * 100}%, 
@@ -184,7 +183,7 @@ export default function BrandsPage() {
                         transparent 70%)`
           }}
         />
-        
+
         {/* Floating particles */}
         <div className="absolute inset-0">
           {Array.from({ length: 30 }).map((_, i) => (
@@ -220,12 +219,12 @@ export default function BrandsPage() {
               textAlign="center"
               onLetterAnimationComplete={handleAnimationComplete}
             />
-            
+
             <div className="relative">
               <p className="text-xl font-light text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
                 Discover our carefully curated collection of premium brands that define excellence and innovation.
               </p>
-              
+
               <div className="flex items-center justify-center space-x-8 mb-12">
                 <div className="h-px w-20 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
                 <span className="text-sm font-light tracking-widest text-gray-500">
@@ -240,21 +239,19 @@ export default function BrandsPage() {
               <div className="relative p-1 bg-white/5 rounded-full backdrop-blur-sm border border-white/10">
                 <button
                   onClick={() => setViewMode('grid')}
-                  className={`relative px-6 py-2 rounded-full font-light text-sm transition-all duration-300 ${
-                    viewMode === 'grid' 
-                      ? 'text-black bg-white' 
-                      : 'text-gray-400 hover:text-white'
-                  }`}
+                  className={`relative px-6 py-2 rounded-full font-light text-sm transition-all duration-300 ${viewMode === 'grid'
+                    ? 'text-black bg-white'
+                    : 'text-gray-400 hover:text-white'
+                    }`}
                 >
                   Grid
                 </button>
                 <button
                   onClick={() => setViewMode('list')}
-                  className={`relative px-6 py-2 rounded-full font-light text-sm transition-all duration-300 ${
-                    viewMode === 'list' 
-                      ? 'text-black bg-white' 
-                      : 'text-gray-400 hover:text-white'
-                  }`}
+                  className={`relative px-6 py-2 rounded-full font-light text-sm transition-all duration-300 ${viewMode === 'list'
+                    ? 'text-black bg-white'
+                    : 'text-gray-400 hover:text-white'
+                    }`}
                 >
                   List
                 </button>
@@ -272,26 +269,24 @@ export default function BrandsPage() {
               <div className="relative">
                 <div className="w-32 h-32 border border-white/10 rounded-full mx-auto mb-8 flex items-center justify-center">
                   <svg className="w-16 h-16 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} 
-                          d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1}
+                      d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
                   </svg>
                 </div>
                 <p className="text-gray-400 text-xl font-light">No brands available</p>
               </div>
             </div>
           ) : (
-            <div className={`transition-all duration-500 ${
-              viewMode === 'grid' 
-                ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8' 
-                : 'space-y-6 max-w-4xl mx-auto'
-            }`}>
+            <div className={`transition-all duration-500 ${viewMode === 'grid'
+              ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8'
+              : 'space-y-6 max-w-4xl mx-auto'
+              }`}>
               {brands.map((brand, index) => (
                 <div
                   key={brand._id}
-                  className={`group relative opacity-0 animate-fade-in-up ${
-                    viewMode === 'list' ? 'flex items-center space-x-6 p-6' : ''
-                  }`}
-                  style={{ 
+                  className={`group relative opacity-0 animate-fade-in-up ${viewMode === 'list' ? 'flex items-center space-x-6 p-6' : ''
+                    }`}
+                  style={{
                     animationDelay: `${index * 0.1}s`,
                     animationFillMode: 'forwards'
                   }}
@@ -309,10 +304,10 @@ export default function BrandsPage() {
                           className="object-cover transition-transform duration-700 group-hover:scale-110"
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                         />
-                        
+
                         {/* Overlay */}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                        
+
                         {/* Hover Content */}
                         <div className="absolute inset-0 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
                           <div>
@@ -325,13 +320,13 @@ export default function BrandsPage() {
                             </div>
                           </div>
                         </div>
-                        
+
                         {/* Selection indicator */}
                         {selectedBrand === brand._id && (
                           <div className="absolute inset-0 border-2 border-white rounded-2xl animate-pulse" />
                         )}
                       </div>
-                      
+
                       <div className="mt-4 text-center">
                         <h3 className="font-light text-lg group-hover:text-white transition-colors duration-300">
                           {brand.name}
@@ -350,7 +345,7 @@ export default function BrandsPage() {
                           sizes="96px"
                         />
                       </div>
-                      
+
                       <div className="flex-1">
                         <h3 className="text-xl font-light mb-2 group-hover:text-white transition-colors">
                           {brand.name}
@@ -359,7 +354,7 @@ export default function BrandsPage() {
                           Premium brand collection
                         </p>
                       </div>
-                      
+
                       <div className="flex-shrink-0">
                         <div className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center group-hover:border-white/30 transition-colors">
                           <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">

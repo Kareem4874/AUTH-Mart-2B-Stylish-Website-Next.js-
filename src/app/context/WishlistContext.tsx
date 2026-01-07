@@ -51,7 +51,7 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
                 description: "Product has been added to your wishlist successfully",
                 type: "success"
             });
-        } catch (error) {
+        } catch {
             toast({
                 title: "Failed to Add",
                 description: "Could not add product to wishlist",
@@ -62,24 +62,24 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
 
     const remove = useCallback(async (productId: string) => {
         // Update state immediately for instant UI feedback
-        setItems(prevItems => prevItems.filter((item: WishlistItem) => 
-            (item._id !== productId) && 
-            (item?.product?._id  !== productId) &&
-            (item?.id  !== productId)
+        setItems(prevItems => prevItems.filter((item: WishlistItem) =>
+            (item._id !== productId) &&
+            (item?.product?._id !== productId) &&
+            (item?.id !== productId)
         ));
-        
+
         // Remove from server in background
         try {
             await removeProductFromWishlist(productId);
-        } catch (error) {
+        } catch {
             // If server request fails, reload to sync state
-            console.error('Failed to remove from wishlist:', error);
+            console.error('Failed to remove from wishlist');
             await load();
         }
     }, [load]);
 
     const has = useCallback((productId: string) => {
-        return items.some((p: WishlistItem) => (p._id === productId) || (p?.id === productId) || (p?._id === productId) || (p?.product?._id  === productId));
+        return items.some((p: WishlistItem) => (p._id === productId) || (p?.id === productId) || (p?._id === productId) || (p?.product?._id === productId));
     }, [items]);
 
     const value = useMemo<WishlistContextValue>(() => ({

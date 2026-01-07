@@ -1,11 +1,8 @@
 "use client"
 import React, { useState } from 'react'
-import { Input } from '@/components/ui/input'
-import { Button } from '@/components/ui/button'
 import { useForm } from 'react-hook-form'
 import axios from 'axios'
 import { useRouter } from 'next/navigation'
-import { Link } from 'lucide-react'
 
 interface Inputs {
   name: string
@@ -25,9 +22,9 @@ export default function Register() {
     setLoading(true)
     try {
       const { data } = await axios.post("https://ecommerce.routemisr.com/api/v1/auth/signup", values)
-      if(data?.message === "success") router.push("/Login")
+      if (data?.message === "success") router.push("/Login")
     } catch (error: unknown) {
-      if(axios.isAxiosError(error)) setErrorMsg(error.response?.data.message)
+      if (axios.isAxiosError(error)) setErrorMsg(error.response?.data.message)
     } finally {
       setLoading(false)
     }
@@ -38,7 +35,7 @@ export default function Register() {
       {/* Animated Particles Background */}
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(20)].map((_, i) => (
-          <div 
+          <div
             key={i}
             className="absolute rounded-full bg-purple-500/20"
             style={{
@@ -67,7 +64,7 @@ export default function Register() {
         <div className="backdrop-blur-xl bg-white/5 rounded-3xl shadow-2xl border border-white/10 overflow-hidden transition-all duration-500 hover:border-white/20">
           {/* Decorative Header */}
           <div className="h-2 bg-gradient-to-r from-purple-500 via-blue-500 to-indigo-500"></div>
-          
+
           <div className="p-8">
             {/* Logo/Title */}
             <div className="text-center mb-8 transform transition-all duration-500 hover:scale-105">
@@ -115,7 +112,7 @@ export default function Register() {
                   label: 'Email Address',
                   type: 'email',
                   placeholder: 'you@example.com',
-                  register: register('email', { 
+                  register: register('email', {
                     required: 'Email is required',
                     pattern: {
                       value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
@@ -134,7 +131,7 @@ export default function Register() {
                   label: 'Phone Number',
                   type: 'tel',
                   placeholder: '+201234567890',
-                  register: register('phone', { 
+                  register: register('phone', {
                     required: 'Phone number is required',
                     validate: {
                       validNumber: (value) => {
@@ -146,9 +143,9 @@ export default function Register() {
                         if (value.startsWith('+') && digits.length >= 10 && digits.length <= 15) return true;
                         return 'Please enter a valid phone number (e.g., 01234567890 or +201234567890)';
                       },
-                      maxLength: (value) => 
+                      maxLength: (value) =>
                         value.length <= 15 || 'Phone number is too long',
-                      minLength: (value) => 
+                      minLength: (value) =>
                         value.length >= 10 || 'Phone number is too short'
                     }
                   }),
@@ -164,7 +161,7 @@ export default function Register() {
                   label: 'Password',
                   type: 'password',
                   placeholder: '••••••••',
-                  register: register('password', { 
+                  register: register('password', {
                     required: 'Password is required',
                     minLength: {
                       value: 6,
@@ -283,7 +280,7 @@ export default function Register() {
               </button>
               <button className="flex items-center justify-center py-2.5 px-4 bg-white/5 border border-white/10 rounded-xl text-white/80 hover:bg-white/10 transition-colors duration-300">
                 <svg className="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                  <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z" />
                 </svg>
                 Facebook
               </button>
@@ -293,8 +290,8 @@ export default function Register() {
             <div className="text-center">
               <p className="text-sm text-purple-200/80">
                 Already have an account?{' '}
-                <a 
-                  href="/Login" 
+                <a
+                  href="/Login"
                   className="font-semibold text-white hover:text-purple-300 transition-colors duration-300 underline underline-offset-4 decoration-1 decoration-transparent hover:decoration-purple-400"
                 >
                   Sign In

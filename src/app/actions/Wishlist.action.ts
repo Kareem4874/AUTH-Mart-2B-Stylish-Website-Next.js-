@@ -18,7 +18,7 @@ export async function getUserWishlist() {
             status: response.status,
             message: response.data.message,
         };
-    } catch (error: unknown) {
+    } catch {
         return {
             data: [],
             status: 500,
@@ -40,7 +40,7 @@ export async function addProductToWishlist(productId: string) {
             status: response.status,
             message: response.data.message,
         };
-    } catch (error: unknown) {
+    } catch {
         return {
             data: [],
             status: 500,
@@ -58,7 +58,7 @@ export async function removeProductFromWishlist(productId: string) {
             status: response.status,
             message: response.data.message,
         };
-    } catch (error: unknown) {
+    } catch {
         return {
             data: [],
             status: 500,

@@ -39,7 +39,7 @@ function clearAuthCookies(response: NextResponse) {
     cookiesToClear.forEach(cookieName => {
         // Delete cookie with default options
         response.cookies.delete(cookieName)
-        
+
         // Also try to delete with specific options
         response.cookies.set(cookieName, '', {
             path: '/',
@@ -69,18 +69,18 @@ export async function middleware(request: NextRequest) {
     // Special check for home and wishlist paths
     if (path === '/' || path.toLowerCase().includes('wishlist')) {
         try {
-            const token = await getToken({ 
+            const token = await getToken({
                 req: request,
                 secret: process.env.NEXTAUTH_SECRET
             })
-            
+
             if (!token) {
                 const response = NextResponse.redirect(new URL('/Login', request.url))
                 clearAuthCookies(response)
                 addSecurityHeaders(response)
                 return response
             }
-        } catch (error) {
+        } catch (_error) {
             const response = NextResponse.redirect(new URL('/Login', request.url))
             clearAuthCookies(response)
             addSecurityHeaders(response)
@@ -90,13 +90,12 @@ export async function middleware(request: NextRequest) {
 
     try {
         // Verify JWT token
-        const token = await getToken({ 
+        const token = await getToken({
             req: request,
             secret: process.env.NEXTAUTH_SECRET
         })
 
         if (!token) {
-            console.log('No token found, redirecting to login')
             const response = NextResponse.redirect(new URL('/Login', request.url))
             clearAuthCookies(response)
             addSecurityHeaders(response)

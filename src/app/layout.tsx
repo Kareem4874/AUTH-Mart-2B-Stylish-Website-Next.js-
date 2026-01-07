@@ -2,12 +2,17 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar-Comp/Navbar";
-import SplashCursor from '@/components/SplashCursor';
+import OptimizedSplashCursor from '@/components/OptimizedSplashCursor';
 import { Authprovider } from "@/app/context/AuthProvider";
 import CartContextProvider from "@/app/context/CartContext";
 import Toaster from "@/components/ui/Toaster";
 import { WishlistProvider } from "@/app/context/WishlistContext";
-import Footer from "@/components/Footer";
+import dynamic from "next/dynamic";
+
+// ✅ Lazy load Footer للأداء الأفضل
+const Footer = dynamic(() => import("@/components/Footer"), {
+  loading: () => null
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,14 +40,15 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Authprovider>
-        <CartContextProvider>
-        <WishlistProvider>
-        <Navbar/>
-        {children}
-        <Footer/>
-        <Toaster/>
-        </WishlistProvider>
-        </CartContextProvider>
+          <CartContextProvider>
+            <WishlistProvider>
+              <Navbar />
+              <OptimizedSplashCursor />
+              {children}
+              <Footer />
+              <Toaster />
+            </WishlistProvider>
+          </CartContextProvider>
         </Authprovider>
       </body>
     </html>

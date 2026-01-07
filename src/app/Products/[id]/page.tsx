@@ -2,20 +2,18 @@ import React from 'react';
 import AddToCartButton from '@/components/Product-Comp/AddToCartButton';
 import Image from 'next/image';
 import { getproductsdetails } from '@/app/actions/product.action';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
-import 'swiper/css/autoplay'; 
+import 'swiper/css/autoplay';
 import 'swiper/css/bundle';
 
 
 
 export default async function ProductPage({ params }: { params: { id: string } }) {
-  const { id } = params; 
+  const { id } = params;
   const result = await getproductsdetails(id);
   const product = result?.data;
-  
+
   if (!product) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -40,13 +38,13 @@ export default async function ProductPage({ params }: { params: { id: string } }
             <span>/</span>
             <span className="text-gray-900 font-medium">{product.title}</span>
           </nav>
-  
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Product Image Section */}
             <div className="space-y-4">
               <div className="relative group">
                 <div className="bg-white rounded-2xl shadow-2xl overflow-hidden p-4">
-                  <Image 
+                  <Image
                     src={product.imageCover}
                     alt={product.title}
                     width={600}
@@ -61,7 +59,7 @@ export default async function ProductPage({ params }: { params: { id: string } }
                 </div>
               </div>
             </div>
-            
+
             {/* Product Details Section */}
             <div className="space-y-8">
               {/* Header */}
@@ -87,7 +85,7 @@ export default async function ProductPage({ params }: { params: { id: string } }
                   <span className="text-green-600 font-medium">{Math.round(product.sold || 0)} sold</span>
                 </div>
               </div>
-  
+
               {/* Price Section */}
               <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-6 border border-blue-100">
                 <div className="flex items-baseline space-x-4">
@@ -106,7 +104,7 @@ export default async function ProductPage({ params }: { params: { id: string } }
                   )}
                 </div>
               </div>
-              
+
               {/* Description */}
               <div className="bg-white rounded-2xl shadow-lg p-6">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center">
@@ -117,7 +115,7 @@ export default async function ProductPage({ params }: { params: { id: string } }
                 </h2>
                 <p className="text-gray-700 leading-relaxed text-lg">{product.description}</p>
               </div>
-              
+
               {/* Add to Cart Section */}
               <div className="space-y-4">
                 <AddToCartButton productId={product._id} className="w-full bg-gradient-to-r from-purple-600 via-blue-600 to-blue-700 hover:from-purple-700 hover:via-blue-700 hover:to-blue-800 text-white py-4 px-8 rounded-2xl font-bold text-lg shadow-2xl hover:shadow-purple-500/25 transform hover:scale-[1.02] transition-all duration-300 focus:ring-4 focus:ring-purple-300">
@@ -128,7 +126,7 @@ export default async function ProductPage({ params }: { params: { id: string } }
                     <span>Add to Cart</span>
                   </div>
                 </AddToCartButton>
-                
+
                 <div className="grid grid-cols-2 gap-4">
                   <button className="bg-white hover:bg-gray-50 text-gray-700 py-3 px-6 rounded-xl font-medium border-2 border-gray-200 hover:border-gray-300 transition-all duration-300 flex items-center justify-center space-x-2">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -144,7 +142,7 @@ export default async function ProductPage({ params }: { params: { id: string } }
                   </button>
                 </div>
               </div>
-              
+
               {/* Product Info Cards */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300">
@@ -160,7 +158,7 @@ export default async function ProductPage({ params }: { params: { id: string } }
                     </div>
                   </div>
                 </div>
-  
+
                 <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300">
                   <div className="flex items-center space-x-3">
                     <div className="bg-green-100 p-3 rounded-full">
@@ -175,7 +173,7 @@ export default async function ProductPage({ params }: { params: { id: string } }
                   </div>
                 </div>
               </div>
-  
+
               {/* Features */}
               <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl p-6 border border-green-100">
                 <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center">

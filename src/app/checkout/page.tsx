@@ -9,11 +9,11 @@ import { getCashPayment, getOnlinePayment } from '@/app/actions/Payment.action'
 import { toast } from '@/lib/utils'
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { 
-  CreditCard, 
-  Wallet, 
-  MapPin, 
-  Phone, 
+import {
+  CreditCard,
+  Wallet,
+  MapPin,
+  Phone,
   FileText,
   ShoppingCart,
   Shield,
@@ -49,10 +49,10 @@ export default function CheckoutPage() {
       if (paymentMethod === "cash") {
         const response = await getCashPayment(cartId, values)
         if (response?.status === 201 || response?.message === "success") {
-          toast({ 
+          toast({
             title: "Order placed successfully",
             description: "Delivery will contact you ASAP",
-            type: "success" 
+            type: "success"
           })
           await clear()
           router.push("/")
@@ -67,23 +67,22 @@ export default function CheckoutPage() {
               if (typeof window !== 'undefined') {
                 window.sessionStorage.setItem('lastOrderItems', JSON.stringify(cart?.data?.products || []))
               }
-            } catch {}
+            } catch { }
             router.push(paymentUrl)
           } else {
-            toast({ 
-              title: "Payment Error", 
-              description: "Failed to get checkout URL.", 
-              type: "error" 
+            toast({
+              title: "Payment Error",
+              description: "Failed to get checkout URL.",
+              type: "error"
             })
           }
         }
       }
-    } catch (error) {
-      console.error("Checkout failed:", error)
-      toast({ 
-        title: "Checkout Error", 
-        description: "There was a problem processing your order. Please try again.", 
-        type: "error" 
+    } catch {
+      toast({
+        title: "Checkout Error",
+        description: "There was a problem processing your order. Please try again.",
+        type: "error"
       })
     }
   }
@@ -131,7 +130,7 @@ export default function CheckoutPage() {
                       <MapPin className="w-4 h-4" />
                       Delivery Address
                     </Label>
-                    <Input 
+                    <Input
                       placeholder="Enter your full address"
                       className="h-12 px-4 border-gray-200 focus:border-blue-500 transition-colors"
                       {...register("details", { required: "Address is required" })}
@@ -147,7 +146,7 @@ export default function CheckoutPage() {
                         <FileText className="w-4 h-4" />
                         City
                       </Label>
-                      <Input 
+                      <Input
                         placeholder="Enter city"
                         className="h-12 px-4 border-gray-200 focus:border-blue-500 transition-colors"
                         {...register("city", { required: "City is required" })}
@@ -162,11 +161,11 @@ export default function CheckoutPage() {
                         <Phone className="w-4 h-4" />
                         Phone Number
                       </Label>
-                      <Input 
+                      <Input
                         type="tel"
                         placeholder="01XXXXXXXXX"
                         className="h-12 px-4 border-gray-200 focus:border-blue-500 transition-colors"
-                        {...register("phone", { 
+                        {...register("phone", {
                           required: "Phone is required",
                           pattern: {
                             value: /^01[0-2,5]{1}[0-9]{8}$/,
@@ -191,14 +190,13 @@ export default function CheckoutPage() {
                   <h2 className="text-xl font-semibold">Payment Method</h2>
                 </div>
 
-                <RadioGroup 
-                  onValueChange={(value) => setPaymentMethod(value as "cash" | "online")} 
+                <RadioGroup
+                  onValueChange={(value) => setPaymentMethod(value as "cash" | "online")}
                   defaultValue="cash"
                   className="space-y-3"
                 >
-                  <label className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all ${
-                    paymentMethod === 'cash' ? 'border-blue-500 bg-blue-50/50' : 'border-gray-200 hover:border-gray-300'
-                  }`}>
+                  <label className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all ${paymentMethod === 'cash' ? 'border-blue-500 bg-blue-50/50' : 'border-gray-200 hover:border-gray-300'
+                    }`}>
                     <div className="flex items-center gap-3">
                       <RadioGroupItem value="cash" id="cash" className="text-blue-600" />
                       <Wallet className="w-5 h-5 text-gray-600" />
@@ -209,9 +207,8 @@ export default function CheckoutPage() {
                     </div>
                   </label>
 
-                  <label className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all ${
-                    paymentMethod === 'online' ? 'border-blue-500 bg-blue-50/50' : 'border-gray-200 hover:border-gray-300'
-                  }`}>
+                  <label className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all ${paymentMethod === 'online' ? 'border-blue-500 bg-blue-50/50' : 'border-gray-200 hover:border-gray-300'
+                    }`}>
                     <div className="flex items-center gap-3">
                       <RadioGroupItem value="online" id="online" className="text-blue-600" />
                       <CreditCard className="w-5 h-5 text-gray-600" />
@@ -226,8 +223,8 @@ export default function CheckoutPage() {
 
               {/* Submit Button - Mobile/Tablet */}
               <div className="lg:hidden">
-                <Button 
-                  type="submit" 
+                <Button
+                  type="submit"
                   disabled={isSubmitting}
                   className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all text-lg"
                 >
@@ -248,7 +245,7 @@ export default function CheckoutPage() {
           <div className="lg:col-span-1">
             <div className="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 sticky top-24">
               <h2 className="text-xl font-semibold mb-6">Order Summary</h2>
-              
+
               <div className="space-y-4 pb-4 border-b">
                 <div className="flex justify-between text-gray-600">
                   <span>Subtotal</span>
@@ -268,7 +265,7 @@ export default function CheckoutPage() {
               </div>
 
               {/* Desktop Submit Button */}
-              <Button 
+              <Button
                 onClick={handleSubmit(onSubmit)}
                 disabled={isSubmitting}
                 className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all hidden lg:flex items-center justify-center"

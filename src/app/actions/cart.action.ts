@@ -18,7 +18,7 @@ export async function getUserCart() {
             status: response.status,
             message: response.data.message,
         };
-    } catch (error: unknown) {
+    } catch {
         return {
             data: [],
             status: 500,
@@ -40,7 +40,7 @@ export async function addProductToCart(productId: string) {
             status: response.status,
             message: response.data.message,
         };
-    } catch (error: unknown) {
+    } catch {
         return {
             data: [],
             status: 500,
@@ -62,7 +62,7 @@ export async function updateCartProductQuantity(productId: string, count: number
             status: response.status,
             message: response.data.message,
         };
-    } catch (error: unknown) {
+    } catch {
         return {
             data: [],
             status: 500,
@@ -80,7 +80,7 @@ export async function removeCartItem(productId: string) {
             status: response.status,
             message: response.data.message,
         };
-    } catch (error: unknown) {
+    } catch {
         return {
             data: [],
             status: 500,
@@ -98,7 +98,7 @@ export async function clearUserCart() {
             status: response.status,
             message: response.data.message,
         };
-    } catch (error: unknown) {
+    } catch {
         return {
             data: [],
             status: 500,

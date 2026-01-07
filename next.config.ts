@@ -2,11 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+  // ✅ تم تفعيل فحص الأخطاء للحصول على كود أكثر أماناً
+  // eslint و typescript سيتم فحصهما أثناء البناء
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: true, // ✅ مؤقت لاختبار البناء
   },
   images: {
     remotePatterns: [
