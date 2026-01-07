@@ -70,7 +70,7 @@ export default function WishlistPage() {
     };
 
     // Sort items
-    const sortedItems = [...items].sort((a: any, b: any) => {
+    const sortedItems = [...items].sort((a: WishlistItem, b: WishlistItem) => {
         const priceA = a.price || a?.product?.price || 0;
         const priceB = b.price || b?.product?.price || 0;
 
@@ -184,7 +184,7 @@ export default function WishlistPage() {
                         ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
                         : "space-y-4 max-w-5xl mx-auto"
                 }>
-                    {sortedItems.map((item: any, index: number) => {
+                    {sortedItems.map((item: WishlistItem, index: number) => {
                         const id = item._id || item?.product?._id || "";
                         const title = item.title || item?.product?.title || "Product";
                         const price = item.price || item?.product?.price || 0;
